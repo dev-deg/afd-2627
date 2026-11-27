@@ -36,13 +36,51 @@ const todosSlice = createSlice({
                 };
             },
         },
+        todoDeleted(state, action: PayloadAction<number>) {
+            state.todos = state.todos.filter(todo => todo.id !== action.payload);
+        },
+        todoToggled(state, action: PayloadAction<number>) {
+            const todo = state.todos.find(todo => todo.id === action.payload);
+            if (todo) {
+                //This can be done because of Immer, which is used under the 
+                // hood by Redux Toolkit. It allows us to write "mutating" 
+                // logic in reducers, but it doesn't actually mutate the state. 
+                // Instead, it uses the Immer library to track changes and produce 
+                // a new immutable state based on those changes.
+                todo.completed = !todo.completed;
+            }
+        },
+        todoEdited(state, action: PayloadAction<{id: number, newText: string}>) {
+            const todo = state.todos.find(todo => todo.id === action.payload.id);
+            if (todo) {
+                //This can be done because of Immer, which is used under the 
+                // hood by Redux Toolkit. It allows us to write "mutating" 
+                // logic in reducers, but it doesn't actually mutate the state. 
+                // Instead, it uses the Immer library to track changes and produce 
+                // a new immutable state based on those changes.
+                todo.text = action.payload.newText;
+            }
+        },
+        completedCleared(state) {
+            state.todos = state.todos.filter(todo => !todo.completed);
+        }
     }
 });
 
 // ACTION CREATORS
 // The action creators are generated for each case reducer function in the slice object.
 //todoAdded("buy milk") => {type: "todos/todoAdded", payload: {id: 123, text: "buy milk", completed: false}}
-export const { todoAdded } = todosSlice.actions;
+//todoDeleted(123) => {type: "todos/todoDeleted", payload: 123}
+//todoToggled(123) => {type: "todos/todoToggled", payload: 123}
+//todoEdited({id: 123, newText: "buy bread"}) => {type: "todos/todoEdited", payload: {id: 123, newText: "buy bread"}}
+//completedCleared() => {type: "todos/completedCleared", payload: undefined}
+export const { 
+    todoAdded, 
+    todoDeleted, 
+    todoToggled, 
+    todoEdited,
+    completedCleared 
+} = todosSlice.actions;
 
 //THE REDUCER -- one function combining all the caes above
 export default todosSlice.reducer;
