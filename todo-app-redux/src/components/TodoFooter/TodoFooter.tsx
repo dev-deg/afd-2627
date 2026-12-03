@@ -1,11 +1,13 @@
 import React from 'react';
 import styles from './TodoFooter.module.css'
-import type { TodoFooterProps} from '../../types/todo';
-import useRenderCount from '../../hooks/useRenderCount';
-import RenderBadge from '../RenderBadge/RenderBadge';
+import { useAppSelector, useAppDispatch } from '../../store/hooks';
+import { completedCleared } from '../../store/todosSlice';
 
-const TodoFooter: React.FC<TodoFooterProps> = ({ todos, onClearCompleted }) => {
-    const renderCount = useRenderCount();
+
+const TodoFooter: React.FC = () => {
+
+    const todos = useAppSelector(state => state.todos.items);
+    const dispatch = useAppDispatch();
     return (
         <footer>
             <div className={styles.footer}>
@@ -21,16 +23,11 @@ const TodoFooter: React.FC<TodoFooterProps> = ({ todos, onClearCompleted }) => {
                     </div>
                     {
                         todos.some(t => t.completed) ?                     
-                        <button className={styles.clearButton} onClick={onClearCompleted}>
+                        <button className={styles.clearButton} onClick={() => dispatch(completedCleared())}>
                             Clear Completed
                         </button> : null
                     }
 
-                    <div>
-                        <small>
-                            <RenderBadge count={renderCount} />
-                        </small>
-                    </div>
                 </div>
             </div>
         </footer>

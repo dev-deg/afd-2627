@@ -1,11 +1,14 @@
 import React, {useState} from 'react';
-import type { AddTodoFormProps } from '../../types/todo';
 import styles from './AddTodoForm.module.css'
+import { useAppDispatch } from '../../store/hooks';
+import { todoAdded } from '../../store/todosSlice';
 
-const AddTodoForm: React.FC<AddTodoFormProps> = ({onAddTodo}) => {
+const AddTodoForm: React.FC = () => {
     //Storing the text of the input box as its state defaulting to an empty string
     const [inputValue, setInputValue] = useState<string>(''); 
     const inputRef = React.useRef<HTMLInputElement>(null);
+
+    const dispatch = useAppDispatch();
 
     //Function that is called when the submit button is pressed
     const handleSubmit = (e:React.SubmitEvent<HTMLFormElement>) => {
@@ -14,7 +17,7 @@ const AddTodoForm: React.FC<AddTodoFormProps> = ({onAddTodo}) => {
         //Checks contents of inputValue
         if (inputValue.trim()){
             //Adds todo item through onAddTodoCallback
-            onAddTodo(inputValue);
+            dispatch(todoAdded(inputValue))
             //Resets the input value to empty
             setInputValue('');
             if (inputRef.current) {

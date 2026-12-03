@@ -1,8 +1,15 @@
 import React from "react";
-import type { FilterButtonsProps } from "../../types/todo";
+import type {FilterType } from "../../types/todo";
 import styles from './FilterButtons.module.css';
+import { useAppDispatch,useAppSelector } from "../../store/hooks";
+import { filterChanged } from "../../store/filterSlice";
 
-const FilterButtons: React.FC<FilterButtonsProps> = ({ activeFilter, onFilterChange }) => {
+const FilterButtons: React.FC = () => {
+    
+    const activeFilter = useAppSelector(state => state.filter);
+    const dispatch = useAppDispatch();
+    
+    const onFilterChange = (filter: FilterType) => dispatch(filterChanged(filter))
     return (
         <div className={styles.filterButtons}>
             <button className={`${styles.filterButton} ${activeFilter === 'all' ? styles.active : ''}`} onClick={() => onFilterChange('all')}>
