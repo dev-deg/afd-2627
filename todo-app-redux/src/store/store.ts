@@ -3,6 +3,7 @@
 
 import { configureStore } from "@reduxjs/toolkit/react";
 import todosReducer from "./todosSlice";
+import filterReducer from './filterSlice'
 //The STORE is the object that:
 // 1. HOLDS the current state => store.getState()
 // 2. ACCEPTS actions to change the state => store.dispatch(action)
@@ -15,7 +16,8 @@ import todosReducer from "./todosSlice";
 
 export const store = configureStore({
     reducer: {
-        todos: todosReducer
+        todos: todosReducer,
+        filter: filterReducer
     }
 });
 

@@ -1,21 +1,17 @@
 import React, { useEffect } from 'react';
 import type {TodoItemProps} from "../../types/todo"
 import styles from './TodoItem.module.css'
-import RenderBadge from '../RenderBadge/RenderBadge';
-import useRenderCount from '../../hooks/useRenderCount';
 
-const TodoItem: React.FC<TodoItemProps> = ({todo, onDelete, onToggle, onEdit}) => {
+//REDUX
+import { useAppDispatch } from '../../store/hooks';
+import { todoDeleted, todoEdited, todoToggled } from '../../store/todosSlice';
+
+const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
     const [isEditing, setIsEditing] = React.useState(false);
     const [editedText, setEditedText] = React.useState(todo.text);
     const inputRef = React.useRef<HTMLInputElement>(null);
 
-    const renderCount = useRenderCount();
-    useEffect(() => {
-        if (isEditing && inputRef.current) {
-            inputRef.current.focus();
-            inputRef.current.select();
-        }
-    }, [isEditing]);
+    const dispatch = useAppDispatch();
 
     const handleDoubleClick = () => {
         setIsEditing(true);
@@ -30,7 +26,8 @@ const TodoItem: React.FC<TodoItemProps> = ({todo, onDelete, onToggle, onEdit}) =
     const handleSave = () => {
         setIsEditing(false);
         if (editedText.trim() !== '') {
-            onEdit(todo.id, editedText);
+            //REDUX dispatch
+            dispatch(todoEdited({id: todo.id, newText: editedText}));
         }
     };
 
@@ -40,7 +37,8 @@ const TodoItem: React.FC<TodoItemProps> = ({todo, onDelete, onToggle, onEdit}) =
             type='checkbox'
             className={styles.checkbox}
             checked={todo.completed}
-            onChange={() => onToggle(todo.id)
+            //REDUX dispatch
+            onChange={() => dispatch(todoToggled(todo.id))
             }></input>
             {isEditing ? (
                 <input
@@ -66,11 +64,9 @@ const TodoItem: React.FC<TodoItemProps> = ({todo, onDelete, onToggle, onEdit}) =
                     {todo.text}
                 </span>
             )}
-            <button className={styles.deleteButton}onClick={()=> onDelete(todo.id)}>Delete</button>
+            //REDUX dispatch
+            <button className={styles.deleteButton}onClick={()=> dispatch(todoDeleted(todo.id))}>Delete</button>
             <div>
-                <small>
-                    <RenderBadge count={renderCount} />
-                </small>
             </div>
         </div>
     );

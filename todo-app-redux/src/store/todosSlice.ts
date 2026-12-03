@@ -2,13 +2,13 @@ import {createSlice, type PayloadAction} from '@reduxjs/toolkit';
 import type {Todo} from '../types/todo';
 
 export interface TodosState {
-    todos: Todo[];
+    items: Todo[];
 };
 
 //what the Redux store holds before anything is dispatched
 //same as the old 'useState<Todo[]>([])' but for redux
 const initialState: TodosState = {
-    todos: [],
+    items: [],
 };
 
 const todosSlice = createSlice({
@@ -22,7 +22,7 @@ const todosSlice = createSlice({
         // ACTION CREATORS
         todoAdded: {
             reducer: (state, action: PayloadAction<Todo>) => {
-                state.todos.push(action.payload);
+                state.items.push(action.payload);
             },
             //prepare runs when the ACTION is create, before it reaches the reducer
             //it is the place for impure work like ids and timestamps
@@ -37,10 +37,10 @@ const todosSlice = createSlice({
             },
         },
         todoDeleted(state, action: PayloadAction<number>) {
-            state.todos = state.todos.filter(todo => todo.id !== action.payload);
+            state.items = state.items.filter(todo => todo.id !== action.payload);
         },
         todoToggled(state, action: PayloadAction<number>) {
-            const todo = state.todos.find(todo => todo.id === action.payload);
+            const todo = state.items.find(todo => todo.id === action.payload);
             if (todo) {
                 //This can be done because of Immer, which is used under the 
                 // hood by Redux Toolkit. It allows us to write "mutating" 
@@ -51,7 +51,7 @@ const todosSlice = createSlice({
             }
         },
         todoEdited(state, action: PayloadAction<{id: number, newText: string}>) {
-            const todo = state.todos.find(todo => todo.id === action.payload.id);
+            const todo = state.items.find(todo => todo.id === action.payload.id);
             if (todo) {
                 //This can be done because of Immer, which is used under the 
                 // hood by Redux Toolkit. It allows us to write "mutating" 
@@ -62,7 +62,7 @@ const todosSlice = createSlice({
             }
         },
         completedCleared(state) {
-            state.todos = state.todos.filter(todo => !todo.completed);
+            state.items = state.items.filter(todo => !todo.completed);
         }
     }
 });
