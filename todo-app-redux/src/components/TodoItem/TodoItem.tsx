@@ -26,7 +26,7 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
     const handleSave = () => {
         setIsEditing(false);
         if (editedText.trim() !== '') {
-            //REDUX dispatch
+            
             dispatch(todoEdited({id: todo.id, newText: editedText}));
         }
     };
@@ -37,7 +37,7 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
             type='checkbox'
             className={styles.checkbox}
             checked={todo.completed}
-            //REDUX dispatch
+            
             onChange={() => dispatch(todoToggled(todo.id))
             }></input>
             {isEditing ? (
@@ -64,7 +64,7 @@ const TodoItem: React.FC<TodoItemProps> = ({todo}) => {
                     {todo.text}
                 </span>
             )}
-            //REDUX dispatch
+            
             <button className={styles.deleteButton}onClick={()=> dispatch(todoDeleted(todo.id))}>Delete</button>
             <div>
             </div>
