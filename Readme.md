@@ -28,3 +28,19 @@ npm run <command>
 
 CTRL + C shortcut
 
+
+## Testing libraries
+
+```bash
+npm install -D 
+vitest @vitest/coverage-v8 
+jsdom @testing-library/react 
+@testing-library/jest-dom 
+@testing-library/user-event 
+@testing-library/dom
+```
+
+## To run tests
+```bash
+npm run test
+```
