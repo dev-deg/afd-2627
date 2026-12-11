@@ -14,14 +14,14 @@ export interface IncomeSource {
     id: string;
     name: string;
     amount: number;
-    frequncy: Frequency;
+    frequency: Frequency;
     date: string; //ISO date string
 }
 
 export interface Expense {
     id: string;
     description: string;
-    frequncy: Frequency;
+    frequency: Frequency;
     amount: number;
     category: ExpenseCategory;
     date: string; //ISO date string
